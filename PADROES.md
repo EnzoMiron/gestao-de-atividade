@@ -5,7 +5,7 @@ Este arquivo é a "planta da obra". Todo mundo segue as mesmas regras para o pro
 ## 1. Como rodar
  
 1. `npm run install:all` instala as dependências da raiz, do backend e do frontend.
-2. Crie o `backend/.env` com o conteúdo passado pelo mantenedor.
+2. Crie o `backend/.env` com o conteúdo passado pelo responsável.
 3. `npm run dev` roda frontend e backend juntos.
  
 Portas: frontend em `5173` e backend em `3000`.
