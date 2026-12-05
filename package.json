@@ -1,0 +1,12 @@
+{
+  "name": "gestao-de-atividades",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+  "dev": "concurrently -n back,front \"npm --prefix backend run dev\" \"npm --prefix frontend run dev\"",
+  "install:all": "npm install && npm --prefix backend install && npm --prefix frontend install"
+},
+  "keywords": [],
+  "type": "commonjs"
+}
