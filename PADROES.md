@@ -34,25 +34,7 @@ gestao-de-atividades/
       App.tsx               (registra as rotas das páginas)
 ```
  
-## 3. Responsáveis por parte
- 
-Cada pessoa é dona dos seus arquivos. Mexer no arquivo de outra pessoa só com aviso no grupo.
- 
-| Responsável | Páginas (front) | Rotas (back) |
-|---|---|---|
-| Pessoa 1 | `Login`, `Register` | `auth.routes.js` |
-| Pessoa 2 | `TaskList`, `TaskNew` | `tasks.routes.js` (GET e POST) |
-| Pessoa 3 | `TaskEdit` | `tasks.routes.js` (PUT e DELETE) |
-| Pessoa 4 | filtros e organização das tarefas | parâmetros de busca nas rotas de tarefas |
-| Pessoa 5 | `Layout`, `styles/` | |
- 
-Observações:
- 
-- As páginas que ainda não existem são criadas pelo responsável, dentro da sua própria pasta.
-- O `tasks.routes.js` é compartilhado entre as pessoas 2, 3 e 4. Cada uma escreve suas rotas em um bloco separado e abre PRs pequenos.
-- Arquivos compartilhados (`server.js`, `App.tsx`, `variables.css`, `global.css`, `Layout`): só mude com aviso no grupo e em PR próprio e pequeno.
- 
-## 4. Nomenclatura
+## 3. Nomenclatura
  
 - **Idioma:** código (variáveis, funções, arquivos, tabelas, rotas) em inglês. Textos que aparecem na tela em português.
 - **Páginas e componentes React:** `PascalCase` (`TaskList.tsx`).
@@ -61,21 +43,21 @@ Observações:
 - **Tabelas:** plural e `snake_case` (`tasks`, `users`). **Colunas:** `snake_case` (`created_at`).
 - **Classes CSS:** `camelCase` dentro dos arquivos `.module.css` (`styles.taskCard`).
  
-## 5. Visual
+## 4. Visual
  
 - Cores, fontes, espaçamentos e arredondamentos ficam no `frontend/src/styles/variables.css`. Nenhuma página escreve cor ou medida solta: sempre `var(--nome)`. Mudar o visual do projeto inteiro é editar esse arquivo.
 - O CSS de cada página fica em um arquivo próprio, ao lado dela, no formato **CSS Modules** (`Pagina.module.css`). As classes valem só para aquela página, então cada pessoa muda o visual da sua página sem afetar as outras.
 - Elementos usados em várias páginas (menu, cabeçalho, rodapé, botões padrão) ficam em `components/`, com o CSS junto, ou em `styles/` quando forem estilos globais.
 - Nada de estilo direto no JSX (`style={{...}}`).
  
-## 6. API
+## 5. API
  
 - Todas as rotas começam com `/api/` e usam o assunto no plural: `GET /api/tasks`, `POST /api/tasks`, `PUT /api/tasks/:id`, `DELETE /api/tasks/:id`.
 - No `server.js` cada arquivo de rotas é ligado a um prefixo (`/api/tasks`). Por isso, **dentro** do arquivo de rotas, os endereços são relativos: `router.get('/')` vira `GET /api/tasks`.
 - Respostas de erro sempre no mesmo formato: `{ "error": "mensagem" }`.
 - Chamadas à API a partir do front ficam em `services/`, nunca direto dentro das páginas.
  
-## 7. Git e fluxo de trabalho
+## 6. Git e fluxo de trabalho
  
 - **Ninguém commita direto na `main`.** Cada tarefa vira uma branch, e a branch vira um PR.
 - Antes de começar: atualize a `main` local e crie a branch a partir dela.
@@ -86,7 +68,7 @@ Observações:
 - Tarefas e responsáveis são organizados em Issues e no quadro do GitHub Projects. O PR cita a issue que resolve.
 - O deploy na Vercel é feito só pelo mantenedor, a partir da `main`.
  
-## 8. Segredos e variáveis de ambiente
+## 7. Segredos e variáveis de ambiente
  
 - O `.env` **nunca** vai para o Git (já está no `.gitignore`). O conteúdo é passado pelo mantenedor.
 - Senha, URL de banco e chave de API ficam só no `.env`, nunca no código.
@@ -94,7 +76,7 @@ Observações:
 - No frontend, variáveis com prefixo `VITE_` vão para dentro do código que o navegador baixa e qualquer pessoa consegue ler. Nunca coloque segredos nelas.
 - Se um segredo for commitado por engano, avise o grupo: a chave precisa ser **trocada**, não basta apagar o commit.
  
-## 9. Banco de dados e migrations
+## 8. Banco de dados e migrations
  
 O banco ainda será configurado. As regras abaixo já valem:
  
@@ -104,13 +86,5 @@ O banco ainda será configurado. As regras abaixo já valem:
 - Cada pessoa cria o banco **vazio** na própria máquina, configura o endereço no seu `.env` e roda as migrations. Dados de exemplo ficam em `backend/db/seeds/`.
 - A mesma migration roda no banco de produção, só trocando o endereço no `.env`.
  
-## 10. Pontos em aberto
- 
-Itens que o grupo ainda precisa decidir. Quando um for decidido, mova a regra para a seção certa e apague daqui.
- 
-- Versão do PostgreSQL e ferramenta que roda as migrations (comando `npm run migrate`).
-- Quem registra a rota de cada página nova no `App.tsx` e como evitar conflitos nessas linhas.
-- Tipo de merge dos PRs (criar commit de merge ou squash), a confirmar com a Vercel.
-- Como publicar o frontend e a API juntos na Vercel.
-- Paleta de cores final e fonte do projeto (os valores atuais do `variables.css` são só um ponto de partida).
+
  
